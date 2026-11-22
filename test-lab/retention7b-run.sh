@@ -151,7 +151,7 @@ pi -p --provider "$PROVIDER" --model "$MODEL" \
   -- \
   "${ARGS[@]}"
 
-SESSION_DIR="$HOME/.pi/profiles/minimal/agent/sessions"
+SESSION_DIR="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/sessions"
 SESSION_FILE="$(find "$SESSION_DIR" -name "*_${SESSION_ID}.jsonl" 2>/dev/null | head -1)"
 [[ -n "$SESSION_FILE" && -f "$SESSION_FILE" ]] || { echo "session file not found for id $SESSION_ID" >&2; exit 1; }
 echo "$SESSION_FILE"
